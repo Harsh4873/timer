@@ -109,6 +109,30 @@ button:focus-visible, input:focus-visible {
   font-weight: 600;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.docs-link {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.3rem 0.15rem;
+}
+
+.docs-link:hover { color: var(--ink); text-decoration: underline; }
+
+.docs-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .top-actions {
   display: flex;
   flex-wrap: wrap;
@@ -662,6 +686,13 @@ body.scene-light .progress {
 }
 
 body.scene-light .mark { padding: 0.35rem 0.7rem; }
+
+body.scene-light .docs-link {
+  color: #f7f3ea;
+  background: rgba(8, 12, 10, 0.84);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+}
 
 body.scene-light .phase,
 body.scene-light .progress { padding: 0.28rem 0.75rem; }
