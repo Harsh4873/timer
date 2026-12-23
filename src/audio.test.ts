@@ -9,9 +9,9 @@ test('sound modes round-trip through the guard', () => {
   assert.equal(isSoundMode('ambient'), true);
   assert.equal(isSoundMode('loud'), false);
   assert.equal(isSoundMode(null), false);
-  assert.equal(soundLabel('off'), 'Sound off');
-  assert.equal(soundLabel('chime'), 'Chime');
-  assert.equal(soundLabel('ambient'), 'Ambient');
+  assert.equal(soundLabel('off'), 'Sound: off');
+  assert.equal(soundLabel('chime'), 'Sound: chime');
+  assert.equal(soundLabel('ambient'), 'Sound: scene');
   assert.equal(nextSoundMode('chime'), 'ambient');
   assert.equal(nextSoundMode('ambient'), 'off');
   assert.equal(nextSoundMode('off'), 'chime');
@@ -45,7 +45,7 @@ test('voices differ by scene like background sounds', () => {
 test('ambient label follows the scene without needing audio hardware', () => {
   const sound = createSound();
   assert.equal(sound.mode, 'chime');
-  assert.equal(sound.label(), 'Chime');
+  assert.equal(sound.label(), 'Sound: chime');
   sound.setScene('rain');
   sound.setMode('ambient');
   assert.equal(sound.label(), 'Rain');
@@ -53,5 +53,5 @@ test('ambient label follows the scene without needing audio hardware', () => {
   assert.equal(sound.label(), 'Ocean');
   sound.cycle();
   assert.equal(sound.mode, 'off');
-  assert.equal(sound.label(), 'Sound off');
+  assert.equal(sound.label(), 'Sound: off');
 });

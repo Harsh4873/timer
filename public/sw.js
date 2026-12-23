@@ -1,4 +1,4 @@
-const CACHE = 'timer-shell-v2';
+const CACHE = 'timer-shell-v3';
 const PRECACHE = ['./', './index.html', './favicon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

@@ -9,9 +9,9 @@ export function isSoundMode(value: unknown): value is SoundMode {
 }
 
 export function soundLabel(mode: SoundMode): string {
-  if (mode === 'off') return 'Sound off';
-  if (mode === 'chime') return 'Chime';
-  return 'Ambient';
+  if (mode === 'off') return 'Sound: off';
+  if (mode === 'chime') return 'Sound: chime';
+  return 'Sound: scene';
 }
 
 export function nextSoundMode(mode: SoundMode): SoundMode {
@@ -31,11 +31,11 @@ export interface AmbientVoice {
 
 export const AMBIENT_VOICES: Record<SceneId, AmbientVoice> = {
   forest: { label: 'Stream', filterType: 'lowpass', frequency: 850, q: 0.7, gain: 0.035, lfoFrequency: 0.18, lfoDepth: 0.008 },
-  flock: { label: 'Bright', filterType: 'bandpass', frequency: 1500, q: 0.6, gain: 0.02, lfoFrequency: null, lfoDepth: 0 },
+  flock: { label: 'Breeze', filterType: 'bandpass', frequency: 1500, q: 0.6, gain: 0.02, lfoFrequency: null, lfoDepth: 0 },
   rain: { label: 'Rain', filterType: 'highpass', frequency: 1100, q: 0.7, gain: 0.05, lfoFrequency: null, lfoDepth: 0 },
   ocean: { label: 'Ocean', filterType: 'lowpass', frequency: 480, q: 0.8, gain: 0.055, lfoFrequency: 0.1, lfoDepth: 0.028 },
-  night: { label: 'Dark', filterType: 'lowpass', frequency: 220, q: 0.7, gain: 0.045, lfoFrequency: null, lfoDepth: 0 },
-  meadow: { label: 'Balanced', filterType: 'lowpass', frequency: 620, q: 0.7, gain: 0.032, lfoFrequency: 0.13, lfoDepth: 0.006 },
+  night: { label: 'Low hum', filterType: 'lowpass', frequency: 220, q: 0.7, gain: 0.045, lfoFrequency: null, lfoDepth: 0 },
+  meadow: { label: 'Soft wind', filterType: 'lowpass', frequency: 620, q: 0.7, gain: 0.032, lfoFrequency: 0.13, lfoDepth: 0.006 },
   embers: { label: 'Fire', filterType: 'lowpass', frequency: 300, q: 0.9, gain: 0.05, lfoFrequency: 0.45, lfoDepth: 0.012 },
   snow: { label: 'Wind', filterType: 'lowpass', frequency: 400, q: 0.7, gain: 0.02, lfoFrequency: 0.07, lfoDepth: 0.009 },
 };

@@ -2,495 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
-<title>Timer · Documentation</title>
-<meta name="description" content="A focus timer with living canvas scenes: pick a category, a length and a scene, then leave it up.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help - Timer</title>
+<meta name="description" content="How to use Timer: sessions, scenes, sound and full screen.">
 <meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/timer/favicon.svg">
 <style>
-/* harsh.bet docs kit v1. One self-contained page per app; edit --accent per app. */
-:root{
-  --accent:#2e7d5b;--accent-ink:var(--accent);
-  --bg:#f7f7f5;--panel:#ffffff;--panel-2:#f1f1ee;--ink:#17181b;--ink-2:#4a4d55;--ink-3:#7a7e88;
-  --line:#e3e3df;--code:#f3f2ee;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
-  --soft:color-mix(in oklab,var(--accent) 12%,transparent);
-  --soft-2:color-mix(in oklab,var(--accent) 22%,transparent);
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --r:14px;
-}
-@media (prefers-color-scheme:dark){:root{--accent-ink:color-mix(in oklab,var(--accent) 50%,#fff);
-  --bg:#0e0f12;--panel:#16181d;--panel-2:#1c1f25;--ink:#eceef2;--ink-2:#b7bcc6;--ink-3:#868c98;
-  --line:#272b33;--code:#1b1e24;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-}}
+:root{--bg:#fafafa;--text:#1a1c1e;--soft:#555b61;--line:#dfe2e5;--accent:#1f6b4c}
+@media (prefers-color-scheme:dark){:root{--bg:#131416;--text:#eceef0;--soft:#a9b0b7;--line:#2e3236;--accent:#7fd0a8}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
-a{color:var(--accent-ink);text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--panel);padding:8px 12px}
-
-/* top bar */
-.bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
-  background:color-mix(in oklab,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;min-width:0}
-.dot{width:22px;height:22px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none}
-.brand small{color:var(--ink-3);font-weight:500}
-.bar .sp{flex:1}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
-  background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap}
-.btn:hover{border-color:var(--accent-ink)}
-.btn.primary{background:var(--accent);border-color:var(--accent-ink);color:#fff}
-
-/* hero */
-.hero{max-width:1180px;margin:0 auto;padding:44px 20px 8px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent-ink);background:var(--soft);padding:7px 10px;border-radius:999px}
-.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 10px}
-.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:760px;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2)}
-
-/* layout */
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
-nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;font-size:14px}
-nav.toc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
-nav.toc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--ink-2);text-decoration:none}
-nav.toc a.on{color:var(--ink);border-left-color:var(--accent-ink);background:var(--soft);border-radius:0 8px 8px 0}
-nav.toc details summary{display:none}
-main{min-width:0}
-section{scroll-margin-top:80px;padding-top:8px;margin-bottom:56px}
-h2{font-size:clamp(24px,3.2vw,30px);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-h2 .n{font:600 13px/1 var(--mono);color:var(--accent-ink);background:var(--soft);padding:6px 8px;border-radius:8px}
-h3{font-size:19px;margin:28px 0 8px}
-h4{font-size:15px;margin:18px 0 6px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
-.sub{color:var(--ink-2);margin:0 0 18px}
-p,li{color:var(--ink)}
-ul,ol{padding-left:22px}
-li+li{margin-top:4px}
-hr{border:0;border-top:1px solid var(--line);margin:28px 0}
-
-/* cards */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow)}
-.card h4{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
-.card p{margin:0;color:var(--ink-2);font-size:15px}
-.card .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent-ink);margin-bottom:10px;font-size:18px}
-.stat{font:700 clamp(24px,3vw,30px)/1.1 var(--sans);letter-spacing:-.02em}
-.stat+small{color:var(--ink-3);font-size:13px}
-
-/* flow diagram */
-.flow{display:flex;align-items:stretch;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:4px}
-.flow .step{flex:1 1 0;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative}
-.flow .step b{display:block;font-size:15px}
-.flow .step span{display:block;color:var(--ink-2);font-size:13.5px;margin-top:4px}
-.flow .step .k{font:600 11px/1 var(--mono);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:block}
-.flow .arrow{flex:0 0 28px;display:grid;place-items:center;color:var(--ink-3)}
-.flow .arrow::before{content:"→";font-size:20px}
-@media (max-width:760px){.flow{flex-direction:column}.flow .arrow{flex-basis:26px}.flow .arrow::before{content:"↓"}}
-
-/* callouts */
-.note{border:1px solid var(--soft-2);background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:18px 0}
-.note.warn{border-color:color-mix(in oklab,#d97706 40%,transparent);background:color-mix(in oklab,#d97706 10%,transparent)}
-.note b:first-child{display:block;margin-bottom:2px}
-.note p{margin:4px 0 0}
-
-/* math */
-.eq{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
-.eq math{font-size:1.15em}
-.eq .cap{display:block;font-size:13px;color:var(--ink-3);margin-top:8px}
-math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
-
-/* tables */
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:16px 0;background:var(--panel)}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--panel-2)}
-tr:last-child td{border-bottom:0}
-td code,li code,p code{font:13.5px var(--mono);background:var(--code);padding:1px 5px;border-radius:5px;word-break:break-word}
-pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono)}
-
-/* key-value + tags */
-dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0}
-dl.kv dt{font-weight:600}
-dl.kv dd{margin:0;color:var(--ink-2)}
-@media (max-width:560px){dl.kv{grid-template-columns:1fr}dl.kv dd{margin-bottom:8px}}
-.tag{display:inline-block;font:600 12px/1 var(--sans);padding:5px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0}
-.tag.a{background:var(--soft);border-color:var(--soft-2);color:var(--accent-ink)}
-
-/* numbered steps */
-ol.steps{list-style:none;padding:0;counter-reset:s;margin:16px 0}
-ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 44px;margin:0}
-ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font:700 13px/28px var(--sans);text-align:center}
-ol.steps>li::after{content:"";position:absolute;left:13.5px;top:32px;bottom:2px;width:1px;background:var(--line)}
-ol.steps>li:last-child::after{display:none}
-
-/* faq */
-details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
-details.faq summary{cursor:pointer;font-weight:600;list-style:none}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"+";float:right;color:var(--ink-3)}
-details.faq[open] summary::after{content:"–"}
-figure{margin:18px 0}
-figure svg{max-width:100%;height:auto;display:block}
-figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
-
-footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
-footer .in{max-width:1180px;margin:0 auto;padding:24px 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-
-/* phone */
-@media (max-width:900px){
-  .wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}
-  nav.toc{position:static;max-height:none}
-  nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-  nav.toc details summary{display:block;cursor:pointer;font-weight:600}
-  nav.toc b{display:none}
-  nav.toc details[open] summary{margin-bottom:8px}
-  .hero{padding-top:28px}
-  .brand small{display:none}
-}
-@media print{.bar,nav.toc{display:none}.wrap{display:block}body{background:#fff}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:680px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+header a{min-height:44px;display:inline-flex;align-items:center}
+a{color:var(--accent)}
+h1{margin:20px 0 8px;font-size:32px;line-height:1.2}
+h2{margin:36px 0 8px;font-size:20px;line-height:1.3}
+p{margin:0 0 12px}
+.intro{color:var(--soft);font-size:17px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px}
+footer{margin-top:44px;padding-top:18px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="bar"><div class="bar-in">
-  <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>Timer <small>Documentation</small></a>
-  <span class="sp"></span>
-  <a class="btn primary" href="../">Open Timer</a>
-</div></header>
-
-<div class="hero">
-  <span class="eyebrow">Documentation</span>
-  <h1>Timer</h1>
-  <p class="lede">A focus timer with living canvas scenes: pick a category, a length and a scene, then leave it up.</p>
-  <div class="meta"><span class="chip">harsh.bet/timer</span><span class="chip">Updated December 11, 2026</span></div>
-</div>
-
-<div class="wrap">
-  <nav class="toc" aria-label="On this page"><details open><summary>Contents</summary><b>On this page</b>
-    <!-- TOC links are filled in by the script below from the section headings -->
-  </details></nav>
-  <main id="content">
-    <section id="overview">
-      <h2>Overview</h2>
-      <p class="sub">Timer is a full-screen focus clock. You pick what kind of session it is, how long it runs, and a living scene to look at, then leave it up on a second screen, a laptop, or a phone.</p>
-      <div class="grid">
-        <div class="card"><div class="ico" aria-hidden="true">⏱</div><h4>Five categories</h4><p>Pomodoro, deep work, meditation, reading and a plain break. Each sets a default length and scene.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🌲</div><h4>Eight scenes</h4><p>Forest, birds, rain, ocean, night, meadow, embers and snow, all drawn live on a canvas and stirred by your pointer.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🔔</div><h4>Chime or room tone</h4><p>A three-note chime when a block ends, or an ambient sound that follows the scene. Both are synthesized in the browser.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🖥</div><h4>Screensaver</h4><p>Hides every control, asks for full screen, and keeps the display awake while the clock runs.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">🧭</div><h4>Never drifts</h4><p>The clock stores the moment the block ends, so a sleeping tab or a phone in your pocket still finishes on time.</p></div>
-        <div class="card"><div class="ico" aria-hidden="true">📴</div><h4>Works offline</h4><p>A small service worker keeps a copy of the page, so it opens again without a connection once it has loaded.</p></div>
-      </div>
-      <div class="grid">
-        <div class="card"><div class="stat">5</div><small>categories</small></div>
-        <div class="card"><div class="stat">1–180</div><small>minutes, any length</small></div>
-        <div class="card"><div class="stat">8</div><small>canvas scenes</small></div>
-        <div class="card"><div class="stat">0</div><small>accounts, servers or audio files</small></div>
-      </div>
-    </section>
-
-    <section id="use">
-      <h2>How to use it</h2>
-      <p class="sub">The whole app is one screen: a clock in the middle, a few buttons on top, and a setup panel at the bottom.</p>
-      <ol class="steps">
-        <li><b>Pick a category.</b> The Category row sets the default minutes and switches to that category's scene. You can change either afterwards.</li>
-        <li><b>Pick a length.</b> Tap 5, 10, 15, 25, 50 or 90, or type any value from 1 to 180 in Custom. Decimals work, so 2.5 is two and a half minutes.</li>
-        <li><b>Pick a scene.</b> The Scene row shows a color swatch for each. Hover a scene for a one-line caption.</li>
-        <li><b>Press Start.</b> The ring around the clock drains as time passes. The button becomes Pause, then Resume.</li>
-        <li><b>Let it finish.</b> You hear the chime (unless sound is off) and get a notification if you allowed them. Pomodoro rolls straight into its break. Other categories show Done and the button reads Again.</li>
-      </ol>
-      <div class="flow" aria-label="Session flow">
-        <div class="step"><span class="k">Setup</span><b>Category, length, scene</b><span>Locked while a block runs</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Start</span><b>End time saved</b><span>Ring and title start counting</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Idle</span><b>Controls fade</b><span>After 4 seconds without input</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">End</span><b>Chime and notice</b><span>Next phase or Done</span></div>
-      </div>
-      <h3>Keyboard</h3>
-      <div class="tbl"><table>
-        <thead><tr><th>Key</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td><code>Space</code></td><td>Start, pause or resume. If a button has focus, Space presses that button instead.</td></tr>
-          <tr><td><code>R</code></td><td>Reset to the start of a fresh focus block and clear the Pomodoro count.</td></tr>
-          <tr><td><code>F</code></td><td>Turn the screensaver on or off.</td></tr>
-          <tr><td><code>Esc</code></td><td>Leave the screensaver.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Shortcuts are ignored while you type in the Custom field and when Ctrl, Cmd or Alt is held.</p>
-      <h3>Phone tips</h3>
-      <ul>
-        <li>Add it to your home screen. The manifest opens it standalone, without browser bars.</li>
-        <li>The gear button collapses the setup panel so the clock gets the whole screen. That choice is remembered.</li>
-        <li>On narrow screens the Screensaver button reads Screen, and Exit while it is on.</li>
-        <li>When the keyboard opens for Custom minutes, the page keeps the field in view.</li>
-      </ul>
-    </section>
-
-    <section id="categories">
-      <h2>Categories and lengths</h2>
-      <p class="sub">A category is a starting point, not a lock. Its length and scene are only defaults.</p>
-      <div class="tbl"><table>
-        <thead><tr><th>Category</th><th>Default</th><th>Scene</th><th>What happens at the end</th></tr></thead>
-        <tbody>
-          <tr><td><b>Pomodoro</b></td><td>25 min</td><td>Forest</td><td>Starts a 5 minute break, or a 15 minute break after every fourth focus block, then focus again.</td></tr>
-          <tr><td><b>Deep work</b></td><td>50 min</td><td>Embers</td><td>Stops and shows Done.</td></tr>
-          <tr><td><b>Meditation</b></td><td>10 min</td><td>Meadow</td><td>Stops and shows Done.</td></tr>
-          <tr><td><b>Reading</b></td><td>25 min</td><td>Rain</td><td>Stops and shows Done.</td></tr>
-          <tr><td><b>Break</b></td><td>10 min</td><td>Ocean</td><td>Stops and shows Done.</td></tr>
-        </tbody>
-      </table></div>
-      <h3>Rules for changing things</h3>
-      <ul>
-        <li>The category can only change while the clock is idle or done. Running or paused blocks lock it.</li>
-        <li>Length buttons are disabled while the clock runs. While paused, a new length replaces the time left with the full new length. Picking the same length keeps your place.</li>
-        <li>During a Pomodoro break the Minutes heading changes to <b>Next focus</b>: you are setting the length of the focus block that follows. Breaks always stay 5 and 15 minutes.</li>
-        <li>Custom minutes are clamped to 1–180 and rounded to the nearest second. Anything that is not a number puts the old value back.</li>
-      </ul>
-      <div class="eq">
-        <math display="block"><mrow><msub><mi>s</mi><mtext>focus</mtext></msub><mo>=</mo><mi>round</mi><mo>(</mo><mi>min</mi><mo>(</mo><mn>10800</mn><mo>,</mo><mi>max</mi><mo>(</mo><mn>60</mn><mo>,</mo><mn>60</mn><mo>×</mo><mi>m</mi><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>
-        <span class="cap">m is the minutes you typed; the result is the focus length in seconds (<code>clampFocusSeconds</code> in <code>src/timer.ts</code>).</span>
-      </div>
-    </section>
-
-    <section id="pomodoro">
-      <h2>The Pomodoro cycle</h2>
-      <p class="sub">Pomodoro is the only category with phases. It keeps going on its own for as long as the tab is open.</p>
-      <div class="flow" aria-label="Pomodoro cycle">
-        <div class="step"><span class="k">Focus 1–3</span><b>Your length</b><span>25 minutes by default</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Short break</span><b>5 minutes</b><span>After focus 1, 2 and 3</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Focus 4</span><b>Your length</b><span>Fills the fourth pip</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Long break</span><b>15 minutes</b><span>Then the pips clear</span></div>
-      </div>
-      <p>After the k-th finished focus block, the next break is chosen like this:</p>
-      <div class="eq">
-        <math display="block"><mrow><mtext>break</mtext><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mtext>long (15 min)</mtext></mtd><mtd><mtext>if </mtext><mi>k</mi><mo>mod</mo><mn>4</mn><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd><mtext>short (5 min)</mtext></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math>
-        <span class="cap"><code>nextPhase</code> in <code>src/timer.ts</code>. Every break is followed by focus.</span>
-      </div>
-      <p>Under the clock, four pips and a line such as <i>2 of 4 · 5 minute break next</i> show where you are. The pips fill as focus blocks finish, stay full through the long break, and clear when the next set starts. Reset clears them.</p>
-    </section>
-
-    <section id="scenes">
-      <h2>Scenes</h2>
-      <p class="sub">Every scene is code, not video. It redraws each frame on a canvas sized to the window, at the screen's pixel density capped at 2x.</p>
-      <div class="tbl"><table>
-        <thead><tr><th>Scene</th><th>What you see</th><th>Move the pointer</th><th>Click empty space</th></tr></thead>
-        <tbody>
-          <tr><td><b>Forest</b></td><td>Dusk sky, 34 trees, 7 birds, 26 fireflies</td><td>Birds drift away</td><td>Nearby birds scatter</td></tr>
-          <tr><td><b>Birds</b></td><td>A 46-bird murmuration over a hill</td><td>The flock parts around you</td><td>A burst pushes birds out</td></tr>
-          <tr><td><b>Rain</b></td><td>160 streaks on dark glass</td><td>Drops bend aside</td><td>A ripple spreads</td></tr>
-          <tr><td><b>Ocean</b></td><td>Layered swells and 5 gulls</td><td>The wave lifts under you</td><td>A splash</td></tr>
-          <tr><td><b>Night</b></td><td>180 twinkling stars, a moon, a meteor every 7–13 seconds</td><td>Stars near you brighten</td><td>A meteor from that spot</td></tr>
-          <tr><td><b>Meadow</b></td><td>70 grass blades, 4 birds, pollen</td><td>Birds drift away</td><td>A ring of pollen</td></tr>
-          <tr><td><b>Embers</b></td><td>A low fire with 70 rising sparks</td><td>Sparks lean toward you</td><td>12 new sparks</td></tr>
-          <tr><td><b>Snow</b></td><td>Pines and 140 flakes</td><td>Flakes swirl around you</td><td>A gust pushes flakes out</td></tr>
-        </tbody>
-      </table></div>
-      <p>Birds, Ocean, Meadow and Snow are bright scenes, so the app puts dark plates behind the title, phase and buttons to keep them readable. Each scene also sets the browser's theme color.</p>
-      <h3>How the motion is computed</h3>
-      <p>Scenes are laid out with a small seeded random generator (mulberry32), so the same scene looks the same every time you open it. Movement is scaled by real frame time so it runs at the same speed on 60 Hz and 120 Hz screens:</p>
-      <div class="eq">
-        <math display="block"><mrow><mi>step</mi><mo>=</mo><mn>60</mn><mo>×</mo><mi>min</mi><mo>(</mo><mn>0.05</mn><mo>,</mo><mfrac><mrow><msub><mi>t</mi><mi>now</mi></msub><mo>−</mo><msub><mi>t</mi><mi>last</mi></msub></mrow><mn>1000</mn></mfrac><mo>)</mo></mrow></math>
-        <span class="cap">One step is one 60 fps frame. The 0.05 s cap stops a jump after the tab was in the background.</span>
-      </div>
-      <p>The Birds scene is a classic boids flock. Each bird looks at neighbors within 58 px and adds three forces, plus a gentle wander and walls near the edges:</p>
-      <div class="eq">
-        <math display="block"><mrow><mi>Δ</mi><mi mathvariant="bold">v</mi><mo>=</mo><mrow><mo>(</mo><mn>0.09</mn><mspace width="0.2em"/><msub><mover><mi mathvariant="bold">s</mi><mo>‾</mo></mover><mtext>&lt;26px</mtext></msub><mo>+</mo><mn>0.045</mn><mo>(</mo><mover><mi mathvariant="bold">v</mi><mo>‾</mo></mover><mo>−</mo><mi mathvariant="bold">v</mi><mo>)</mo><mo>+</mo><mn>0.0009</mn><mo>(</mo><mover><mi mathvariant="bold">p</mi><mo>‾</mo></mover><mo>−</mo><mi mathvariant="bold">p</mi><mo>)</mo><mo>+</mo><msub><mi mathvariant="bold">f</mi><mtext>pointer</mtext></msub><mo>)</mo></mrow><mo>×</mo><mi>step</mi></mrow></math>
-        <span class="cap">Separation from birds closer than 26 px, alignment with the average heading, cohesion toward the average position. The pointer pushes with 0.28 within 150 px; a click pushes with 0.45 within 240 px for 0.9 s. Speed is then held between 1.15 and 2.7 px per frame.</span>
-      </div>
-      <figure>
-        <svg viewBox="0 0 520 150" role="img" aria-label="Separation, alignment and cohesion">
-          <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"><circle cx="90" cy="75" r="58"/><circle cx="260" cy="75" r="58"/><circle cx="430" cy="75" r="58"/></g>
-          <g fill="var(--accent)"><circle cx="90" cy="75" r="6"/><circle cx="260" cy="75" r="6"/><circle cx="430" cy="75" r="6"/></g>
-          <g fill="currentColor" opacity=".6"><circle cx="105" cy="62" r="4"/><circle cx="235" cy="50" r="4"/><circle cx="285" cy="95" r="4"/><circle cx="470" cy="50" r="4"/><circle cx="465" cy="100" r="4"/></g>
-          <g stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"><line x1="90" y1="75" x2="70" y2="92"/><line x1="260" y1="75" x2="292" y2="65"/><line x1="430" y1="75" x2="458" y2="75"/></g>
-          <g stroke="currentColor" stroke-width="1.5" opacity=".6" stroke-linecap="round"><line x1="235" y1="50" x2="265" y2="42"/><line x1="285" y1="95" x2="315" y2="87"/></g>
-          <g font-size="13" fill="currentColor" text-anchor="middle"><text x="90" y="146">separation</text><text x="260" y="146">alignment</text><text x="430" y="146">cohesion</text></g>
-        </svg>
-        <figcaption>Each rule only sees birds inside the 58 px circle.</figcaption>
-      </figure>
-      <div class="note"><b>Reduced motion</b><p>If your system asks for reduced motion, scenes hold still and only redraw when something changes. After a click the scene redraws for about two seconds, and the controls stay visible unless the screensaver is on.</p></div>
-    </section>
-
-    <section id="sound">
-      <h2>Sound</h2>
-      <p class="sub">The sound button at the top (it starts as Chime) cycles three modes: <span class="tag">Sound off</span> <span class="tag a">Chime</span> <span class="tag">Ambient</span>. Chime is the default. Browsers only allow sound after a tap or key press, so the app unlocks audio on your first interaction.</p>
-      <h3>The chime</h3>
-      <p>Three sine tones, a C major triad, each 0.12 s after the last. Each tone rises to its peak in 20 ms and fades out exponentially.</p>
-      <div class="tbl"><table>
-        <thead><tr><th>Note</th><th>Frequency</th><th>Starts</th><th>Lasts</th></tr></thead>
-        <tbody>
-          <tr><td>C5</td><td>523.25 Hz</td><td>0 s</td><td>0.38 s</td></tr>
-          <tr><td>E5</td><td>659.25 Hz</td><td>0.12 s</td><td>0.42 s</td></tr>
-          <tr><td>G5</td><td>783.99 Hz</td><td>0.24 s</td><td>0.55 s</td></tr>
-        </tbody>
-      </table></div>
-      <h3>Ambient room tone</h3>
-      <p>Two seconds of random white noise loop through one filter and a volume control. Some voices add a slow sine wave (an LFO) to the volume so the sound breathes. Changing the scene glides the filter to the new voice over about half a second. The chime still plays in Ambient mode.</p>
-      <div class="flow" aria-label="Ambient signal chain">
-        <div class="step"><span class="k">Source</span><b>White noise</b><span>2 s buffer, looped</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Shape</span><b>Biquad filter</b><span>Low, band or high pass</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Level</span><b>Gain</b><span>Optional LFO adds a slow swell</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Out</span><b>Speakers</b><span>No files, no network</span></div>
-      </div>
-      <div class="tbl"><table>
-        <thead><tr><th>Scene</th><th>Voice</th><th>Filter</th><th>Gain</th><th>Swell</th></tr></thead>
-        <tbody>
-          <tr><td>Forest</td><td>Stream</td><td>low pass 850 Hz</td><td>0.035</td><td>0.18 Hz</td></tr>
-          <tr><td>Birds</td><td>Bright</td><td>band pass 1500 Hz</td><td>0.020</td><td>none</td></tr>
-          <tr><td>Rain</td><td>Rain</td><td>high pass 1100 Hz</td><td>0.050</td><td>none</td></tr>
-          <tr><td>Ocean</td><td>Ocean</td><td>low pass 480 Hz</td><td>0.055</td><td>0.10 Hz</td></tr>
-          <tr><td>Night</td><td>Dark</td><td>low pass 220 Hz</td><td>0.045</td><td>none</td></tr>
-          <tr><td>Meadow</td><td>Balanced</td><td>low pass 620 Hz</td><td>0.032</td><td>0.13 Hz</td></tr>
-          <tr><td>Embers</td><td>Fire</td><td>low pass 300 Hz</td><td>0.050</td><td>0.45 Hz</td></tr>
-          <tr><td>Snow</td><td>Wind</td><td>low pass 400 Hz</td><td>0.020</td><td>0.07 Hz</td></tr>
-        </tbody>
-      </table></div>
-      <p class="sub">Values from <code>AMBIENT_VOICES</code> in <code>src/audio.ts</code>.</p>
-    </section>
-
-    <section id="clock">
-      <h2>How the clock keeps time</h2>
-      <p class="sub">Browsers slow down timers in background tabs, so counting ticks would drift. Timer stores one number instead: the wall-clock time the block ends.</p>
-      <div class="eq">
-        <math display="block"><mrow><msub><mi>t</mi><mtext>end</mtext></msub><mo>=</mo><msub><mi>t</mi><mtext>start</mtext></msub><mo>+</mo><msub><mi>r</mi><mtext>left</mtext></msub><mspace width="2em"/><mi>r</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>t</mi><mtext>end</mtext></msub><mo>−</mo><mi>t</mi><mo>)</mo></mrow></math>
-        <span class="cap">On Start, r<sub>left</sub> is the full length, or the time saved when you paused. Pausing stores r(t) and clears t<sub>end</sub>.</span>
-      </div>
-      <p>The display rounds up, so the last second reads 0:01 rather than 0:00. The ring shows the share of the block that has passed:</p>
-      <div class="eq">
-        <math display="block"><mrow><mtext>shown seconds</mtext><mo>=</mo><mo>⌈</mo><mfrac><mi>r</mi><mn>1000</mn></mfrac><mo>⌉</mo><mspace width="2em"/><mi>p</mi><mo>=</mo><mi>clamp</mi><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>r</mi><mi>D</mi></mfrac><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo><mspace width="2em"/><mtext>offset</mtext><mo>=</mo><mn>2</mn><mi>π</mi><mo>·</mo><mn>46</mn><mo>·</mo><mi>p</mi></mrow></math>
-        <span class="cap">D is the block length in ms. The ring is an SVG circle of radius 46 whose dash offset grows with p.</span>
-      </div>
-      <h3>Catching up</h3>
-      <p>A check runs every 250 ms and on every animation frame. If one or more ends have passed (say the laptop slept through a whole Pomodoro break), the app walks forward phase by phase. Each new phase starts at the moment the previous one was scheduled to end, not at the late check, so the cycle stays on its original rhythm:</p>
-      <div class="eq">
-        <math display="block"><mrow><msubsup><mi>t</mi><mtext>end</mtext><mrow><mo>(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>t</mi><mtext>end</mtext><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msubsup><mo>+</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math>
-        <span class="cap"><code>catchUp</code> in <code>src/timer.ts</code>, capped at 1,440 steps. One-shot categories stop at Done after the first end.</span>
-      </div>
-      <p>If several blocks passed you hear one chime and the screen reader message says how many finished. Pressing Pause right after an end has passed advances to the next phase instead of pausing.</p>
-      <h3>Tabs and windows</h3>
-      <ul>
-        <li>Each save carries a timestamp. When you return to a tab, or another tab writes, the newest save wins, so two open tabs stay in step.</li>
-        <li>The tab title shows the time left and phase while running, for example <i>18:42 · Focus</i>.</li>
-        <li>A small live region announces starts, pauses, resets and finished blocks to screen readers. The clock itself is not announced every second.</li>
-      </ul>
-    </section>
-
-    <section id="display">
-      <h2>Screen and display</h2>
-      <div class="grid">
-        <div class="card"><h4>Auto-hide</h4><p>While a block runs, controls fade after 4 seconds without input. Moving the pointer, clicking, scrolling or pressing a key brings them back. They stay while a control has keyboard focus.</p></div>
-        <div class="card"><h4>Screensaver</h4><p>Hides everything except the clock at once, then asks for full screen. If full screen is refused (common on phones), the scene still fills the page. Leaving full screen also leaves the screensaver.</p></div>
-        <div class="card"><h4>Wake lock</h4><p>Where the browser supports it, the screen stays on while a block runs or the screensaver is on. It is released when a one-shot block finishes and kept through Pomodoro breaks.</p></div>
-        <div class="card"><h4>Notifications</h4><p>The first Start asks for permission once. If granted, a notice like <i>Focus finished · Short break started</i> appears when a block ends.</p></div>
-      </div>
-    </section>
-
-    <section id="architecture">
-      <h2>How it is built</h2>
-      <p class="sub">Plain TypeScript, no framework. Vite bundles it into a static site.</p>
-      <div class="flow" aria-label="Architecture">
-        <div class="step"><span class="k">src/timer.ts</span><b>Pure timing logic</b><span>Plans, phases, clock, catch-up</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">src/main.ts</span><b>Page wiring</b><span>Buttons, keys, wake lock, render loop</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">src/scenes/</span><b>Canvas scenes</b><span>One file per scene</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">src/store.ts</span><b>Local save</b><span>One localStorage key</span></div>
-      </div>
-      <dl class="kv">
-        <dt>Language</dt><dd>TypeScript 5, compiled by Vite 6</dd>
-        <dt>Rendering</dt><dd>One full-window <code>&lt;canvas&gt;</code> for the scene, HTML and SVG for the clock and controls</dd>
-        <dt>Audio</dt><dd>Web Audio API oscillators, a noise buffer and biquad filters (<code>src/audio.ts</code>)</dd>
-        <dt>Offline</dt><dd><code>public/sw.js</code>: network first, then the cached copy; page navigations fall back to the cached app</dd>
-        <dt>Data</dt><dd>None loaded. The app makes no requests beyond its own files.</dd>
-      </dl>
-    </section>
-
-    <section id="privacy">
-      <h2>Data and privacy</h2>
-      <p class="sub">Everything stays in your browser. There is no sign-in, no analytics and no server.</p>
-      <div class="tbl"><table>
-        <thead><tr><th>Stored where</th><th>What</th></tr></thead>
-        <tbody>
-          <tr><td><code>localStorage</code> key <code>timer.session.v1</code></td><td>Category, focus length, scene, sound mode, clock state (status, length, time left, end time), Pomodoro phase and count, whether the setup panel is open, and a save time.</td></tr>
-          <tr><td>Service worker cache <code>timer-shell-v2</code></td><td>Copies of the app's own files for offline use.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Clearing site data resets everything. If storage is blocked, as in some private windows, the timer still runs; it just will not remember your setup. A saved session that fails validation is ignored rather than trusted.</p>
-    </section>
-
-    <section id="develop">
-      <h2>Development and deploy</h2>
-      <p class="sub">The source link is in the footer. Node 22 or newer.</p>
-<pre>npm install
-npm test          # 34 tests with node --test
-npm run typecheck # tsc --noEmit
-npm run dev       # http://localhost:5173/timer/
-npm run build     # typecheck, then vite build into dist/</pre>
-      <p>Tests cover the clock math (countdown, pause and resume, catch-up after sleep, Pomodoro long breaks, length changes), session storage round-trips, every scene drawing without errors, the ambient voices, and the wake lock being released or kept at the right moments.</p>
-      <div class="flow" aria-label="Deploy pipeline">
-        <div class="step"><span class="k">Push</span><b>main branch</b><span>Or a manual run</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Check</span><b>npm ci, test, typecheck</b><span>Any failure stops the deploy</span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Build</span><b>vite build</b><span>Base path <code>/timer/</code></span></div>
-        <div class="arrow" aria-hidden="true"></div>
-        <div class="step"><span class="k">Ship</span><b>GitHub Pages</b><span>After the artifact is validated</span></div>
-      </div>
-      <p>The validation step checks that the page, icon, service worker and manifest exist, that asset links use <code>/timer/assets/</code>, and that no CNAME file is present (the domain belongs to the main site). Files in <code>public/</code>, including this page, are copied into the build as they are.</p>
-    </section>
-
-    <section id="limits">
-      <h2>Limits and FAQ</h2>
-      <ul>
-        <li>Pomodoro only continues into the next phase while the page is open, or when you open it again. A closed tab cannot chime or notify.</li>
-        <li>Break lengths are fixed at 5 and 15 minutes, and the long break always comes after four focus blocks.</li>
-        <li>There is no history or statistics. Each session replaces the last.</li>
-        <li>Wake lock, full screen and notifications depend on the browser. When one is refused, the timer carries on without it.</li>
-      </ul>
-      <details class="faq"><summary>Why did the clock jump when I came back?</summary><p>It did not jump; it caught up. The end time was fixed when you pressed Start, so the display shows real time left even if the tab was asleep.</p></details>
-      <details class="faq"><summary>Why is there no sound?</summary><p>Check that the top button does not read Sound off, and tap the page once. Browsers block audio until you interact with the page.</p></details>
-      <details class="faq"><summary>Can I change the category mid-block?</summary><p>No. Reset first, or let the block finish. You can change the scene and sound at any time.</p></details>
-      <details class="faq"><summary>Does it work offline?</summary><p>After one visit, yes. The service worker serves the cached copy when the network is unavailable.</p></details>
-    </section>
-  </main>
-</div>
-
-<footer><div class="in">
-  <span>Timer · harsh.bet</span>
-  <a href="../">Back to Timer</a>
-  <a href="https://github.com/Harsh4873/timer">Source on GitHub</a>
-</div></footer>
-
-<script>
-(function(){
-  var nav=document.querySelector('nav.toc details'),secs=[].slice.call(document.querySelectorAll('main section[id]'));
-  secs.forEach(function(s,i){
-    var h=s.querySelector('h2');if(!h)return;
-    if(!h.querySelector('.n')){var n=document.createElement('span');n.className='n';n.textContent=String(i+1).padStart(2,'0');h.prepend(n)}
-    var a=document.createElement('a');a.href='#'+s.id;a.textContent=h.textContent.replace(/^\d+/,'').trim();nav.appendChild(a);
-  });
-  if(matchMedia('(max-width:900px)').matches)nav.open=false;
-  nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&matchMedia('(max-width:900px)').matches)nav.open=false});
-  var links=[].slice.call(nav.querySelectorAll('a'));
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
-    secs.forEach(function(s){io.observe(s)});
-  }
-})();
-</script>
+<header><a href="/timer/">Back to Timer</a></header>
+<main>
+<h1>Using Timer</h1>
+<p class="intro">A focus timer you can leave on your screen while you work, read or rest.</p>
+<section id="start-a-session">
+<h2>Start a session</h2>
+<ul>
+<li>Pick a session, change the minutes if you like, and press <strong>Start</strong> or the space bar.</li>
+<li><strong>Pomodoro</strong> runs 25 minutes of focus, then a 5 minute break. After four rounds the break is 15 minutes. It moves from one to the next by itself while the page is open.</li>
+<li><strong>Deep work</strong>, <strong>Meditation</strong>, <strong>Reading</strong> and <strong>Break</strong> run once and stop.</li>
+<li>Custom lengths go from 1 to 180 minutes. Pause first to change the length.</li>
+</ul>
+</section>
+<section id="scenes">
+<h2>Scenes</h2>
+<ul>
+<li>Pick any of the eight scenes, even while the timer runs. They react when you move the pointer or tap.</li>
+<li>If your device is set to reduce motion, the scene stays still.</li>
+</ul>
+</section>
+<section id="sound">
+<h2>Sound</h2>
+<ul>
+<li>The sound button switches between a chime when time is up, the chime plus the sound of the scene, and nothing.</li>
+<li>Your browser plays sound only after you’ve pressed something on the page.</li>
+</ul>
+</section>
+<section id="leave-it-running">
+<h2>Leave it running</h2>
+<ul>
+<li>The controls fade out after a few seconds. Move the pointer or tap to bring them back.</li>
+<li><strong>Full screen</strong> hides the controls right away and keeps the screen on. Press Escape or tap to leave.</li>
+<li>You can switch to another tab or app. The timer keeps the right time, but some phones hold the chime back until you return.</li>
+<li>Press <strong>Notify me when time is up</strong> to get a notification too. It works while the page is open.</li>
+</ul>
+</section>
+<section id="keyboard">
+<h2>Keyboard</h2>
+<ul>
+<li>Space starts and pauses, R resets, F opens full screen, Escape leaves it.</li>
+</ul>
+</section>
+<section id="good-to-know">
+<h2>Good to know</h2>
+<ul>
+<li>The timer remembers your session, length, scene and sound in this browser. Nothing is sent anywhere.</li>
+</ul>
+</section>
+</main>
+<footer><a href="https://github.com/Harsh4873/timer">Source code</a></footer>
 </body>
 </html>

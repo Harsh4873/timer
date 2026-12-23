@@ -16,14 +16,14 @@ export interface SceneChoice {
 }
 
 export const SCENE_CHOICES: SceneChoice[] = [
-  { id: 'forest', label: 'Forest', caption: 'Dusk trees, birds, and fireflies', swatch: ['#16382c', '#e2b56a'] },
-  { id: 'flock', label: 'Birds', caption: 'A murmuration that moves away from you', swatch: ['#8eafc9', '#1b1a17'] },
-  { id: 'rain', label: 'Rain', caption: 'Glass, streaks, and ripples', swatch: ['#1c2938', '#9db4c6'] },
+  { id: 'forest', label: 'Forest', caption: 'Trees at dusk, birds and fireflies', swatch: ['#16382c', '#e2b56a'] },
+  { id: 'flock', label: 'Birds', caption: 'A flock that moves away from your pointer', swatch: ['#8eafc9', '#1b1a17'] },
+  { id: 'rain', label: 'Rain', caption: 'Rain on a window', swatch: ['#1c2938', '#9db4c6'] },
   { id: 'ocean', label: 'Ocean', caption: 'Slow swells and gulls', swatch: ['#1d6d86', '#f0d2b2'] },
-  { id: 'night', label: 'Night', caption: 'Moon, stars, and the odd meteor', swatch: ['#070b16', '#f4efe2'] },
+  { id: 'night', label: 'Night', caption: 'Moon, stars and a meteor now and then', swatch: ['#070b16', '#f4efe2'] },
   { id: 'meadow', label: 'Meadow', caption: 'Morning grass and pollen', swatch: ['#2f5d3a', '#f3e3c6'] },
-  { id: 'embers', label: 'Embers', caption: 'A low fire for deep work', swatch: ['#140c09', '#ff8a3d'] },
-  { id: 'snow', label: 'Snow', caption: 'Pines and a swirl of flakes', swatch: ['#8ea4b6', '#f7fbfd'] },
+  { id: 'embers', label: 'Embers', caption: 'A low fire', swatch: ['#140c09', '#ff8a3d'] },
+  { id: 'snow', label: 'Snow', caption: 'Pines in falling snow', swatch: ['#8ea4b6', '#f7fbfd'] },
 ];
 
 export function createScene(id: SceneId): Scene {

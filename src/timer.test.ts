@@ -98,13 +98,13 @@ test('pips fill through a set and clear after the long break', () => {
 
 test('pomodoro progress names the next break', () => {
   let plan = createPlan('pomodoro');
-  assert.equal(progressLabel(plan), '0 of 4 · 5 minute break next');
+  assert.equal(progressLabel(plan), 'Round 1 of 4, then a 5 minute break');
   plan = nextPhase(plan);
-  assert.equal(progressLabel(plan), '1 of 4 · 5 minute break');
+  assert.equal(progressLabel(plan), '1 of 4 done');
   plan = { ...createPlan('pomodoro'), phase: 'focus', focusBlocksCompleted: 3 };
-  assert.equal(progressLabel(plan), '3 of 4 · 15 minute break next');
+  assert.equal(progressLabel(plan), 'Round 4 of 4, then a 15 minute break');
   plan = { ...plan, phase: 'long-break', focusBlocksCompleted: 4 };
-  assert.equal(progressLabel(plan), '4 of 4 · 15 minute break');
+  assert.equal(progressLabel(plan), '4 of 4 done');
   assert.equal(progressLabel(createPlan('reading')), null);
 });
 

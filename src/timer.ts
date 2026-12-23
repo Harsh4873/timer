@@ -40,7 +40,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'pomodoro',
     label: 'Pomodoro',
-    detail: 'Focus, short break, long break after four',
+    detail: '25 minutes of focus with 5 minute breaks, and a 15 minute break after four rounds',
     defaultSeconds: 25 * 60,
     defaultScene: 'forest',
     cycle: { shortBreakSeconds: 5 * 60, longBreakSeconds: 15 * 60, focusBlocksBeforeLongBreak: 4 },
@@ -48,7 +48,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'deep-work',
     label: 'Deep work',
-    detail: 'One long block',
+    detail: 'One 50 minute stretch',
     defaultSeconds: 50 * 60,
     defaultScene: 'embers',
     cycle: null,
@@ -56,7 +56,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'meditation',
     label: 'Meditation',
-    detail: 'Sit and stay',
+    detail: '10 minutes',
     defaultSeconds: 10 * 60,
     defaultScene: 'meadow',
     cycle: null,
@@ -64,7 +64,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'reading',
     label: 'Reading',
-    detail: 'A quiet stretch of pages',
+    detail: '25 minutes',
     defaultSeconds: 25 * 60,
     defaultScene: 'rain',
     cycle: null,
@@ -72,7 +72,7 @@ export const CATEGORIES: Category[] = [
   {
     id: 'recovery',
     label: 'Break',
-    detail: 'Step away',
+    detail: '10 minutes',
     defaultSeconds: 10 * 60,
     defaultScene: 'ocean',
     cycle: null,
@@ -164,13 +164,10 @@ export function progressLabel(plan: Plan): string | null {
   const cycle = categoryById(plan.categoryId).cycle;
   const pips = focusPips(plan);
   if (!cycle || !pips) return null;
-  const count = `${pips.filled} of ${pips.total}`;
-  const shortMinutes = cycle.shortBreakSeconds / 60;
-  const longMinutes = cycle.longBreakSeconds / 60;
-  if (plan.phase === 'short-break') return `${count} · ${shortMinutes} minute break`;
-  if (plan.phase === 'long-break') return `${count} · ${longMinutes} minute break`;
-  const nextMinutes = pips.filled + 1 >= pips.total ? longMinutes : shortMinutes;
-  return `${count} · ${nextMinutes} minute break next`;
+  if (plan.phase !== 'focus') return `${pips.filled} of ${pips.total} done`;
+  const last = pips.filled + 1 >= pips.total;
+  const nextMinutes = (last ? cycle.longBreakSeconds : cycle.shortBreakSeconds) / 60;
+  return `Round ${pips.filled + 1} of ${pips.total}, then a ${nextMinutes} minute break`;
 }
 
 export function formatFocusMinutes(seconds: number): string {

@@ -1,4 +1,4 @@
-import { createSound, nextSoundMode, soundLabel } from './audio.ts';
+import { createSound, soundLabel } from './audio.ts';
 import { SCENE_CHOICES, createScene } from './scenes/index.ts';
 import type { Scene, SceneId } from './scenes/types.ts';
 import { SESSION_KEY, loadSession, saveSession, sessionFrom, sessionSignature, type PersistedSession } from './store.ts';
@@ -67,6 +67,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let plan: Plan = createPlan('pomodoro');
 let clock: Clock = idleClock(phaseDurationSeconds(plan) * 1000);
 let sceneId: SceneId = 'forest';
+/** Once someone picks a scene, changing the session leaves it alone. */
+let scenePicked = false;
 let scene: Scene = createScene(sceneId);
 let frameTime = 0;
 let wakeLock: WakeLockSentinel | null = null;
@@ -87,6 +89,7 @@ const categoryButtons = new Map<CategoryId, HTMLButtonElement>();
 const durationButtons = new Map<string, HTMLButtonElement>();
 const sceneButtons = new Map<SceneId, HTMLButtonElement>();
 let minutesInput: HTMLInputElement | null = null;
+let notifyButton: HTMLButtonElement | null = null;
 
 function buildDock(): void {
   const minutes = group('Minutes', buildMinutes());
@@ -95,7 +98,21 @@ function buildDock(): void {
   minutesNote.className = 'hint';
   minutesNote.hidden = true;
   minutesHeading?.after(minutesNote);
-  dockEl!.append(group('Category', buildCategories()), minutes, group('Scene', buildScenes()));
+  dockEl!.append(group('Session', buildCategories()), minutes, group('Scene', buildScenes()));
+  notifyButton = document.createElement('button');
+  notifyButton.type = 'button';
+  notifyButton.className = 'notify';
+  notifyButton.textContent = 'Notify me when time is up';
+  notifyButton.addEventListener('click', () => {
+    void Notification.requestPermission().then(showNotifyButton, showNotifyButton);
+  });
+  dockEl!.append(notifyButton);
+  showNotifyButton();
+}
+
+/** Asks for permission only when someone presses the button, and goes away once they've answered. */
+function showNotifyButton(): void {
+  if (notifyButton) notifyButton.hidden = typeof Notification === 'undefined' || Notification.permission !== 'default';
 }
 
 function group(label: string, row: HTMLElement): HTMLElement {
@@ -183,7 +200,10 @@ function buildScenes(): HTMLElement {
     name.className = 'scene-name';
     name.textContent = choice.label;
     button.append(swatch, name);
-    button.addEventListener('click', () => switchScene(choice.id));
+    button.addEventListener('click', () => {
+      scenePicked = true;
+      switchScene(choice.id);
+    });
     sceneButtons.set(choice.id, button);
     row.append(button);
   }
@@ -196,7 +216,7 @@ function selectCategory(id: CategoryId): void {
   const category = categoryById(id);
   plan = createPlan(id, category.defaultSeconds);
   clock = idleClock(phaseDurationSeconds(plan) * 1000);
-  switchScene(category.defaultScene);
+  if (!scenePicked) switchScene(category.defaultScene);
   say(`${category.label} selected. ${formatFocusMinutes(category.defaultSeconds)} minutes.`);
   render();
   save();
@@ -249,11 +269,11 @@ function paintClock(now: number): void {
     ringEl!.style.strokeDashoffset = offset;
   }
   const title = clock.status === 'running'
-    ? `${digits} · ${phaseLabel(plan)}`
+    ? `${digits} ${phaseLabel(plan)}`
     : clock.status === 'paused'
       ? `${digits} paused`
       : clock.status === 'done'
-        ? 'Done · Timer'
+        ? 'Done - Timer'
         : 'Timer';
   if (document.title !== title) document.title = title;
 }
@@ -267,13 +287,13 @@ function render(): void {
     button.setAttribute('aria-pressed', String(id === plan.categoryId));
     button.disabled = categoryLocked;
   }
-  if (minutesHeading) minutesHeading.textContent = nextFocus ? 'Next focus' : 'Minutes';
+  if (minutesHeading) minutesHeading.textContent = nextFocus ? 'Next focus, in minutes' : 'Minutes';
   if (minutesNote) {
     minutesNote.hidden = !nextFocus;
-    minutesNote.textContent = 'Breaks stay 5 and 15. This sets the next focus.';
+    minutesNote.textContent = 'For the round after this break. Breaks stay at 5 and 15 minutes.';
   }
   const preset = matchingPresetId(plan.focusSeconds);
-  const lengthNote = 'Sets the next focus length. Breaks stay 5 and 15 minutes.';
+  const lengthNote = 'For the round after this break. Breaks stay at 5 and 15 minutes.';
   for (const [id, button] of durationButtons) {
     button.setAttribute('aria-pressed', String(id === preset));
     button.disabled = locked;
@@ -299,31 +319,23 @@ function render(): void {
   toggleEl!.textContent = runningLabel;
   toggleEl!.title = `${runningLabel} (Space)`;
   resetEl!.title = 'Reset (R)';
-  const nextSound = soundLabel(nextSoundMode(sound.mode));
+  const soundHint = sound.mode === 'ambient'
+    ? `Playing ${sound.label().toLowerCase()} for this scene. Press to turn sound off.`
+    : sound.mode === 'chime'
+      ? 'A chime plays when time is up. Press to hear the scene too.'
+      : 'No sound. Press for a chime when time is up.';
   soundEl!.textContent = soundLabel(sound.mode);
-  soundEl!.setAttribute('aria-pressed', String(sound.mode !== 'off'));
-  if (sound.mode === 'ambient') {
-    const voice = sound.label();
-    soundEl!.setAttribute('aria-label', `Ambient room tone, ${voice}`);
-    soundEl!.setAttribute('aria-description', `${voice} follows the scene. Next, ${nextSound}.`);
-    soundEl!.title = `${voice} follows the scene. Next, ${nextSound}.`;
-  } else if (sound.mode === 'chime') {
-    soundEl!.setAttribute('aria-label', 'Chime');
-    soundEl!.setAttribute('aria-description', `Plays a chime when a block ends. Next, ${nextSound}.`);
-    soundEl!.title = `Plays a chime when a block ends. Next, ${nextSound}.`;
-  } else {
-    soundEl!.setAttribute('aria-label', 'Sound off');
-    soundEl!.setAttribute('aria-description', `No chime or room tone. Next, ${nextSound}.`);
-    soundEl!.title = `No chime or room tone. Next, ${nextSound}.`;
-  }
+  soundEl!.setAttribute('aria-description', soundHint);
+  soundEl!.title = soundHint;
   const screening = document.body.classList.contains('screen');
-  const narrow = window.matchMedia('(max-width: 720px)').matches;
-  screenEl!.textContent = screening ? (narrow ? 'Exit' : 'Exit screen') : (narrow ? 'Screen' : 'Screensaver');
-  screenEl!.title = screening ? 'Exit screensaver (F or Escape)' : 'Screensaver (F)';
+  const screenLabel = screening ? 'Exit full screen' : 'Full screen';
+  screenEl!.setAttribute('aria-label', screenLabel);
+  screenEl!.querySelector('#screen-label')!.textContent = screenLabel;
+  screenEl!.title = screening ? 'Leave full screen (F or Escape)' : 'Hide the controls and keep the screen on (F)';
   screenEl!.setAttribute('aria-pressed', String(screening));
   const settingsOpen = !document.body.classList.contains('settings-hidden');
   settingsEl!.setAttribute('aria-pressed', String(settingsOpen));
-  settingsEl!.title = settingsOpen ? 'Hide the setup panel' : 'Show the setup panel';
+  settingsEl!.title = settingsOpen ? 'Hide options' : 'Show options';
   document.body.classList.toggle('scene-light', LIGHT_SCENES.has(sceneId));
   renderProgress();
   clockEl!.setAttribute('aria-describedby', progressEl!.hidden ? 'phase' : 'phase progress');
@@ -414,13 +426,6 @@ async function toggleRun(): Promise<void> {
     say(`${phaseLabel(plan)} started.`);
     render();
     save();
-    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      try {
-        void Notification.requestPermission();
-      } catch {
-        // Permission can fail in embedded browsers.
-      }
-    }
   } else {
     const outcome = pauseOrAdvance(plan, clock, now);
     if (outcome.finishedLabels.length > 0) {
@@ -594,6 +599,7 @@ function adopt(saved: PersistedSession): void {
     phase: saved.phase,
     focusBlocksCompleted: saved.focusBlocksCompleted,
   };
+  scenePicked = saved.sceneId !== categoryById(saved.categoryId).defaultScene;
   if (saved.sceneId !== sceneId) {
     sceneId = saved.sceneId;
     scene = createScene(sceneId);

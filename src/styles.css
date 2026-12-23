@@ -7,7 +7,7 @@
   --ink-strong: #14201b;
   --vv-top: 0px;
   --vv-height: 100dvh;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -103,9 +103,7 @@ button:focus-visible, input:focus-visible {
 
 .mark {
   margin: 0;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
@@ -118,9 +116,10 @@ button:focus-visible, input:focus-visible {
 
 .docs-link {
   color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  font-size: 0.95rem;
   text-decoration: none;
   padding: 0.3rem 0.15rem;
 }
@@ -180,9 +179,8 @@ body.settings-hidden .hero {
 
 .phase {
   margin: 0;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--muted);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
@@ -192,8 +190,7 @@ body.settings-hidden .hero {
   align-items: center;
   gap: 0.45rem;
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
+  font-size: 0.95rem;
   color: var(--ink);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
@@ -273,13 +270,12 @@ body.settings-hidden .hero {
 .clock {
   position: relative;
   margin: 0;
-  font-family: "Iowan Old Style", Palatino, Georgia, serif;
   font-size: clamp(3rem, 12vmin, 6.2rem);
-  font-size: clamp(1.5rem, min(12vmin, 30cqi), 6.2rem);
+  font-size: clamp(1.5rem, min(12vmin, 24cqi), 6.2rem);
   max-width: 86%;
   white-space: nowrap;
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums lining-nums;
   line-height: 1;
   text-box-trim: trim-both;
@@ -301,8 +297,7 @@ body.settings-hidden .hero {
 }
 
 .transport button:not(.primary) {
-  background: rgba(8, 12, 10, 0.72);
-  backdrop-filter: blur(12px);
+  background: rgba(8, 12, 10, 0.82);
 }
 
 .primary {
@@ -318,25 +313,22 @@ body.settings-hidden .hero {
   overflow: auto;
   max-height: calc(var(--vv-height) * 0.46);
   padding: 0.75rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
-  background: rgba(8, 12, 10, 0.84);
+  background: rgba(8, 12, 10, 0.9);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
 }
 
 .group { margin: 0 auto 0.55rem; max-width: 920px; }
 
 .group h2 {
   margin: 0 0 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: #f7f3ea;
 }
 
 .hint {
   margin: -0.1rem 0 0.4rem;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   line-height: 1.35;
   color: rgba(247, 243, 234, 0.92);
 }
@@ -350,7 +342,7 @@ body.settings-hidden .hero {
   min-width: 0;
 }
 
-.choice { white-space: nowrap; backdrop-filter: blur(10px); }
+.choice { white-space: nowrap; }
 
 .scene {
   display: inline-flex;
@@ -469,7 +461,7 @@ body.settings-hidden .dock {
 
   .clock {
     font-size: clamp(3.1rem, 16vw, 4.6rem);
-    font-size: clamp(1.5rem, min(16vw, 30cqi), 4.6rem);
+    font-size: clamp(1.5rem, min(16vw, 24cqi), 4.6rem);
   }
 
   .transport { margin-top: 0.15rem; }
@@ -483,14 +475,14 @@ body.settings-hidden .dock {
     padding: 0.6rem 0.65rem 0.65rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 1.2rem;
-    background: rgba(8, 12, 10, 0.78);
+    background: rgba(8, 12, 10, 0.88);
   }
 
   .group { margin-bottom: 0.45rem; }
 
   .group h2 {
     margin-bottom: 0.28rem;
-    font-size: 0.62rem;
+    font-size: 0.85rem;
   }
 
   .choices {
@@ -533,8 +525,7 @@ body.settings-hidden .dock {
     padding: 0.28rem 0.2rem 0.22rem;
     border-radius: 0.75rem;
     min-height: 44px;
-    font-size: 0.72rem;
-    letter-spacing: 0.01em;
+    font-size: 0.85rem;
   }
 
   .swatch {
@@ -575,7 +566,7 @@ body.settings-hidden .dock {
     overflow: auto;
     border-radius: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(8, 12, 10, 0.84);
+    background: rgba(8, 12, 10, 0.9);
   }
 
   .stage {
@@ -587,7 +578,7 @@ body.settings-hidden .dock {
 
   .clock {
     font-size: clamp(2.2rem, 7vh, 3.4rem);
-    font-size: clamp(2.2rem, min(7vh, 28cqi), 3.4rem);
+    font-size: clamp(2.2rem, min(7vh, 24cqi), 3.4rem);
   }
 
   .group h2 {
@@ -627,7 +618,7 @@ body.settings-hidden .dock {
     min-width: 0;
     padding: 0.22rem 0.12rem 0.18rem;
     border-radius: 0.7rem;
-    font-size: 0.62rem;
+    font-size: 0.85rem;
   }
 
   .swatch {
@@ -672,7 +663,7 @@ body.settings-hidden .dock {
 
   .clock {
     font-size: clamp(2.4rem, 18vw, 3.4rem);
-    font-size: clamp(2rem, min(18vw, 28cqi), 3.6rem);
+    font-size: clamp(2rem, min(18vw, 24cqi), 3.6rem);
   }
 }
 
@@ -680,7 +671,7 @@ body.scene-light .mark,
 body.scene-light .phase,
 body.scene-light .progress {
   color: #f7f3ea;
-  background: rgba(8, 12, 10, 0.84);
+  background: rgba(8, 12, 10, 0.9);
   border-radius: 999px;
   text-shadow: none;
 }
@@ -689,7 +680,7 @@ body.scene-light .mark { padding: 0.35rem 0.7rem; }
 
 body.scene-light .docs-link {
   color: #f7f3ea;
-  background: rgba(8, 12, 10, 0.84);
+  background: rgba(8, 12, 10, 0.9);
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
 }
@@ -698,7 +689,7 @@ body.scene-light .phase,
 body.scene-light .progress { padding: 0.28rem 0.75rem; }
 
 body.scene-light .top-actions button {
-  background: rgba(8, 12, 10, 0.78);
+  background: rgba(8, 12, 10, 0.88);
   color: #f7f3ea;
   border-color: transparent;
 }
@@ -747,3 +738,34 @@ body.scene-light .pip {
 }
 
 body.scene-light .pip.on { background: #f7f3ea; }
+
+.notify {
+  display: block;
+  max-width: 920px;
+  min-height: 40px;
+  margin: 0.55rem auto 0;
+  padding: 0.35rem 0.9rem;
+  background: none;
+  font-size: 0.9rem;
+}
+
+.notify[hidden] { display: none; }
+
+.custom:focus-within { border-color: #fff; }
+
+.custom input:focus { outline: none; }
+
+#screen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 560px) {
+  #screen { padding: 0.55rem 0.62rem; }
+  #screen-label { display: none; }
+}
+
+.custom { min-height: 40px; }
+
+.custom input { min-height: 32px; }
