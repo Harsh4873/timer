@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s dist/index.html
-          test -s dist/favicon.svg
+          test -s dist/favicon.png
           test -s dist/sw.js
           test -s dist/manifest.webmanifest
           grep -Fq 'src="/timer/assets/' dist/index.html
